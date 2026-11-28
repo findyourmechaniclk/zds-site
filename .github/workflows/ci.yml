@@ -27,6 +27,7 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     # do not execute scheduled jobs on forks:
     if: ${{ github.event_name != 'schedule' || github.repository_owner == 'zestedesavoir' }}
@@ -51,6 +52,7 @@ jobs:
   build-doc:
     name: Build Sphinx documentation
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
 
     # do not execute scheduled jobs on forks:
     if: ${{ github.event_name != 'schedule' || github.repository_owner == 'zestedesavoir' }}
@@ -83,6 +85,7 @@ jobs:
   build-front:
     name: Lint and build front-end
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
 
     # do not execute scheduled jobs on forks:
     if: ${{ github.event_name != 'schedule' || github.repository_owner == 'zestedesavoir' }}
@@ -122,6 +125,7 @@ jobs:
     name: Install and test zds-site
     needs: build-front
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
 
     strategy:
       matrix:
@@ -213,6 +217,7 @@ jobs:
     name: Push coverage to Coveralls
     needs: test
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     steps:
       - name: Set up Python ${{ env.PYTHON_VERSION }}
@@ -233,6 +238,7 @@ jobs:
     name: Push documentation to GitHub Pages
     needs: ["build-doc", "test"]
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     if: "github.ref == 'refs/heads/dev'"
 
     environment:
